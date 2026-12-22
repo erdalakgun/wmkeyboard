@@ -26403,10 +26403,10 @@ private fun KeyRows(
                 letters = t9PanelLetters.value,
                 onLetter = stampedOnText,
                 modifier = Modifier
-                    .align(Alignment.CenterStart)
+                    .align(Alignment.TopStart)
+                    .offset(y = 54.dp)
                     .width(44.dp)
-                    .fillMaxHeight()
-                    .padding(vertical = KeyRowsPadVertical),
+                    .height(150.dp),
             )
         }
 
