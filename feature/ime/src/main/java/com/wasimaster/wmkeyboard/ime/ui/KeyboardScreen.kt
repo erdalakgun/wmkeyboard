@@ -24141,10 +24141,12 @@ private fun KeyRows(
     val lastTapWasLetter = remember { BooleanArray(1) }
     // Read live for the same reason: the loop outlives this composition.
     val swipeContinuesTyped = rememberUpdatedState(gesture.swipeContinuesTyped)
-    val stampedOnKey = remember(onKey) {
+    val t9PanelLetters = remember(state.layoutId) { mutableStateOf<String?>(null) }
+    val stampedOnKey = remember(onKey, state.layoutId, t9PanelLetters) {
         { k: Key ->
             lastKeyPressTime.longValue = SystemClock.uptimeMillis()
             lastTapWasLetter[0] = k.action == KeyAction.Text && typesWordLetters(k.output ?: k.label)
+            t9PanelLetters.value = if (state.layoutId == "asset_tr_t9") k.letters else null
             onKey(k)
         }
     }
@@ -26222,6 +26224,7 @@ private fun KeyRows(
             // padding inside KeyButton.
             Column(
                 modifier = Modifier
+                    .padding(start = if (state.layoutId == "asset_tr_t9") 48.dp else 0.dp)
                     .keyGridRasterCache()
                     .fillMaxWidth()
                     .padding(horizontal = KeyRowsPadHorizontal, vertical = KeyRowsPadVertical),
@@ -26395,6 +26398,17 @@ private fun KeyRows(
         }
 
         KeyGridOverlays(looks, kbTheme, state.settings, keyRects)
+        if (state.layoutId == "asset_tr_t9") {
+            T9LetterRail(
+                letters = t9PanelLetters.value,
+                onLetter = stampedOnText,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .offset(y = 54.dp)
+                    .width(44.dp)
+                    .height(150.dp),
+            )
+        }
 
         // The key a layer peek is over, lit the way a press lights a key
         // (issue #108). The grid owns that finger, so the key itself never runs
