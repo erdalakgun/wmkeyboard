@@ -30,7 +30,7 @@ internal fun T9LetterRail(
     val rows: List<List<String>> = if (letters.isNullOrEmpty()) {
         listOf(listOf("!", "?"), listOf("'"), listOf("~"))
     } else {
-        val chars = letters.distinct().map(Char::toString)
+        val chars = letters.toCharArray().toList().distinct().map(Char::toString)
         val base = chars.size / 3
         val remainder = chars.size % 3
         var offset = 0
